@@ -1,0 +1,59 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "creation": "2026-12-24 16:28:51.879271",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sla_hours",
+  "visit_charge",
+  "warranty_months"
+ ],
+ "fields": [
+  {
+   "default": "48",
+   "fieldname": "sla_hours",
+   "fieldtype": "Int",
+   "label": "SLA Hours"
+  },
+  {
+   "default": "200",
+   "fieldname": "visit_charge",
+   "fieldtype": "Currency",
+   "label": "Visit Charge"
+  },
+  {
+   "default": "12",
+   "fieldname": "warranty_months",
+   "fieldtype": "Int",
+   "label": "Warranty Months"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-24 16:32:43.220644",
+ "modified_by": "Administrator",
+ "module": "Repair Desk",
+ "name": "Repair Desk Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
