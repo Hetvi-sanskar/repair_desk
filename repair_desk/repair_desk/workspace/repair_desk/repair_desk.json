@@ -1,0 +1,257 @@
+{
+ "app": "repair_desk",
+ "charts": [],
+ "content": "[{\"id\": \"rd_nc_1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Repair Requests\", \"col\": 4}}, {\"id\": \"rd_nc_2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Completed Repairs\", \"col\": 4}}, {\"id\": \"rd_nc_3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"SLA Breached Repairs\", \"col\": 4}}, {\"id\": \"rd_sc_hdr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Quick Actions</b></span>\", \"col\": 12}}, {\"id\": \"rd_sc_1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Repair Request\", \"col\": 3}}, {\"id\": \"rd_sc_2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pending Repairs\", \"col\": 3}}, {\"id\": \"rd_sc_3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Technician Performance\", \"col\": 3}}, {\"id\": \"rd_sc_4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Book Repair Form\", \"col\": 3}}, {\"id\": \"rd_card_1\", \"type\": \"card\", \"data\": {\"card_name\": \"Transactions\", \"col\": 4}}, {\"id\": \"rd_card_2\", \"type\": \"card\", \"data\": {\"card_name\": \"Masters & Setup\", \"col\": 4}}, {\"id\": \"rd_card_3\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}]",
+ "creation": "2026-12-25 13:18:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "wrench",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Repair Desk",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Transactions",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Repair Request",
+   "link_count": 0,
+   "link_to": "Repair Request",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sales Invoice",
+   "link_count": 0,
+   "link_to": "Sales Invoice",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Masters & Setup",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Device Category",
+   "link_count": 0,
+   "link_to": "Device Category",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Technician",
+   "link_count": 0,
+   "link_to": "Technician",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Repair Desk Settings",
+   "link_count": 0,
+   "link_to": "Repair Desk Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Pending Repairs",
+   "link_count": 0,
+   "link_to": "Pending Repairs",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Technician Performance",
+   "link_count": 0,
+   "link_to": "Technician Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-25 13:18:00.000000",
+ "modified_by": "Administrator",
+ "module": "Repair Desk",
+ "name": "Repair Desk",
+ "number_cards": [
+  {
+   "label": "Open Repair Requests",
+   "number_card_name": "Open Repair Requests"
+  },
+  {
+   "label": "Completed Repairs",
+   "number_card_name": "Completed Repairs"
+  },
+  {
+   "label": "SLA Breached Repairs",
+   "number_card_name": "SLA Breached Repairs"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 15.0,
+ "shortcuts": [
+  {
+   "doc_view": "List",
+   "label": "Repair Request",
+   "link_to": "Repair Request",
+   "type": "DocType"
+  },
+  {
+   "label": "Pending Repairs",
+   "link_to": "Pending Repairs",
+   "report_ref_doctype": "Repair Request",
+   "type": "Report"
+  },
+  {
+   "label": "Technician Performance",
+   "link_to": "Technician Performance",
+   "report_ref_doctype": "Repair Request",
+   "type": "Report"
+  },
+  {
+   "label": "Book Repair Form",
+   "type": "URL",
+   "url": "/book-repair"
+  }
+ ],
+ "sidebar_items": [
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "wrench",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Home",
+   "link_to": "Repair Desk",
+   "link_type": "Workspace",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "clipboard-list",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Repair Request",
+   "link_to": "Repair Request",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "smartphone",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Device Category",
+   "link_to": "Device Category",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "user-check",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Technician",
+   "link_to": "Technician",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "settings",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Repair Desk Settings",
+   "link_to": "Repair Desk Settings",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "bar-chart-2",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Pending Repairs",
+   "link_to": "Pending Repairs",
+   "link_type": "Report",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "award",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Technician Performance",
+   "link_to": "Technician Performance",
+   "link_type": "Report",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  }
+ ],
+ "standard": 1,
+ "title": "Repair Desk",
+ "type": "Workspace"
+}

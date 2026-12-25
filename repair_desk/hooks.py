@@ -170,23 +170,11 @@ app_license = "mit"
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"repair_desk.tasks.all"
-# 	],
-# 	"daily": [
-# 		"repair_desk.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"repair_desk.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"repair_desk.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"repair_desk.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"hourly": [
+		"repair_desk.tasks.send_sla_alerts",
+	],
+}
 
 # Testing
 # -------
