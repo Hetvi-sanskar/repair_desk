@@ -20,7 +20,9 @@
   "parts",
   "visit_charge",
   "total_amount",
-  "amended_from"
+  "amended_from",
+  "sales_invoice",
+  "warranty_status"
  ],
  "fields": [
   {
@@ -118,6 +120,20 @@
    "fieldtype": "Currency",
    "label": "Total Amount",
    "read_only": 1
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "no_copy": 1,
+   "options": "Sales Invoice",
+   "unique": 1
+  },
+  {
+   "fieldname": "warranty_status",
+   "fieldtype": "Data",
+   "label": "Warranty Status",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
@@ -125,7 +141,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-24 17:23:21.311438",
+ "modified": "2026-12-25 12:01:49.469426",
  "modified_by": "Administrator",
  "module": "Repair Desk",
  "name": "Repair Request",
@@ -133,6 +149,7 @@
  "owner": "Administrator",
  "permissions": [
   {
+   "cancel": 1,
    "create": 1,
    "delete": 1,
    "email": 1,
@@ -142,6 +159,7 @@
    "report": 1,
    "role": "System Manager",
    "share": 1,
+   "submit": 1,
    "write": 1
   }
  ],
