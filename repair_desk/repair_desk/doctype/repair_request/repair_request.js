@@ -1,8 +1,63 @@
-// Copyright (c) 2026, Hetvi and contributors
-// For license information, please see license.txt
+frappe.ui.form.on("Repair Request", {
+    setup(frm) {
+        frm.set_query("technician", () => ({
+            filters: { is_active: 1, skill: frm.doc.device_category },
+        }));
+    },
 
-// frappe.ui.form.on("Repair Request", {
-// 	refresh(frm) {
+    refresh(frm) {
+        if (frm.doc.docstatus === 0) {
+            frm.add_custom_button(__("Add Part"), () => open_part_dialog(frm));
+        }
+    },
 
-// 	},
-// });
+    device_category(frm) {
+        frm.set_value("technician", "");
+    },
+
+    technician(frm) {
+        if (frm.doc.technician && frm.doc.status === "Open") {
+            frm.set_value("status", "Assigned");
+        }
+    },
+});
+
+frappe.ui.form.on("Repair Part", {
+    qty: update_row,
+    rate: update_row,
+    parts_remove: update_total,
+});
+
+function update_row(frm, cdt, cdn) {
+    const row = locals[cdt][cdn];
+    frappe.model.set_value(cdt, cdn, "amount", flt(row.qty) * flt(row.rate));
+    update_total(frm);
+}
+
+function update_total(frm) {
+    const parts = (frm.doc.parts || []).reduce((sum, row) => sum + flt(row.amount), 0);
+    frm.set_value("total_amount", parts + flt(frm.doc.visit_charge));
+}
+
+function open_part_dialog(frm) {
+    const dialog = new frappe.ui.Dialog({
+        title: __("Add Part"),
+        fields: [
+            { fieldname: "item", label: __("Item"), fieldtype: "Link", options: "Item", reqd: 1 },
+            { fieldname: "qty", label: __("Qty"), fieldtype: "Float", default: 1, reqd: 1 },
+            { fieldname: "rate", label: __("Rate"), fieldtype: "Currency", reqd: 1 },
+        ],
+        primary_action_label: __("Add"),
+        primary_action(values) {
+            if (values.qty <= 0 || values.rate < 0) {
+                frappe.msgprint(__("Qty 0 se zyada aur Rate 0 ya zyada hona chahiye."));
+                return;
+            }
+            frm.add_child("parts", { ...values, amount: values.qty * values.rate });
+            frm.refresh_field("parts");
+            update_total(frm);
+            dialog.hide();
+        },
+    });
+    dialog.show();
+}
