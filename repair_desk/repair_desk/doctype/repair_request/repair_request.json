@@ -23,7 +23,9 @@
   "amended_from",
   "sales_invoice",
   "warranty_status",
-  "sla_alert_sent"
+  "sla_alert_sent",
+  "customer_rating",
+  "customer_feedback"
  ],
  "fields": [
   {
@@ -144,6 +146,22 @@
    "label": "Sla Alert Send",
    "no_copy": 1,
    "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "customer_rating",
+   "fieldtype": "Rating",
+   "label": "Customer Rating",
+   "no_copy": 1,
+   "read_only_depends_on": "eval:doc.status!='Completed'"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "customer_feedback",
+   "fieldtype": "Small Text",
+   "label": "Customer Feedback",
+   "no_copy": 1,
+   "read_only_depends_on": "eval:doc.status!='Completed'"
   }
  ],
  "grid_page_length": 50,
@@ -151,7 +169,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-25 12:33:05.137811",
+ "modified": "2026-12-25 13:15:00.000000",
  "modified_by": "Administrator",
  "module": "Repair Desk",
  "name": "Repair Request",
