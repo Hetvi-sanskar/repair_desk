@@ -60,4 +60,23 @@ function open_part_dialog(frm) {
         },
     });
     dialog.show();
-}
+}   
+frappe.ui.form.on("Repair Request", {
+    refresh(frm) {
+        if (frm.doc.docstatus !== 0) return;
+
+        frm.add_custom_button(__("Assign Technician"), () => {
+            if (!frm.doc.device_category) {
+                frappe.msgprint(__("Pehle Device Category chuno."));
+                return;
+            }
+            frappe.call({
+                method: "repair_desk.repair_desk.doctype.repair_request.repair_request.suggest_technician",
+                args: { device_category: frm.doc.device_category },
+                callback(r) {
+                    if (r.message) frm.set_value("technician", r.message);
+                },
+            });
+        });
+    },
+});
