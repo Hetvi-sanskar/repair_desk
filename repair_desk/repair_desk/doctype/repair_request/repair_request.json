@@ -21,7 +21,8 @@
   "visit_charge",
   "total_amount",
   "amended_from",
-  "sales_invoice"
+  "sales_invoice",
+  "warranty_status"
  ],
  "fields": [
   {
@@ -127,6 +128,12 @@
    "no_copy": 1,
    "options": "Sales Invoice",
    "unique": 1
+  },
+  {
+   "fieldname": "warranty_status",
+   "fieldtype": "Data",
+   "label": "Warranty Status",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
@@ -134,7 +141,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-25 11:22:11.052188",
+ "modified": "2026-12-25 11:39:52.365469",
  "modified_by": "Administrator",
  "module": "Repair Desk",
  "name": "Repair Request",
