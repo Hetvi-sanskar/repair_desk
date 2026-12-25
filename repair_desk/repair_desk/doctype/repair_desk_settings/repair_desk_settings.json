@@ -7,7 +7,8 @@
  "field_order": [
   "sla_hours",
   "visit_charge",
-  "warranty_months"
+  "warranty_months",
+  "alert_email"
  ],
  "fields": [
   {
@@ -27,6 +28,12 @@
    "fieldname": "warranty_months",
    "fieldtype": "Int",
    "label": "Warranty Months"
+  },
+  {
+   "fieldname": "alert_email",
+   "fieldtype": "Data",
+   "label": "Alert Email",
+   "options": "Email"
   }
  ],
  "grid_page_length": 50,
@@ -34,7 +41,7 @@
  "issingle": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-24 16:32:43.220644",
+ "modified": "2026-12-25 12:34:36.800533",
  "modified_by": "Administrator",
  "module": "Repair Desk",
  "name": "Repair Desk Settings",
