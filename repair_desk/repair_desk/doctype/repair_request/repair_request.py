@@ -37,3 +37,24 @@ class RepairRequest(Document):
             row.amount = flt(row.qty) * flt(row.rate)
             parts_total += row.amount
         self.total_amount = parts_total + flt(self.visit_charge)
+
+
+@frappe.whitelist()
+def suggest_technician(device_category: str):
+    frappe.has_permission("Repair Request", "write", throw=True)
+
+    technicians = frappe.get_all(
+        "Technician",
+        filters={"skill": device_category, "is_active": 1},
+        pluck="name",
+    )
+    if not technicians:
+        frappe.throw(_("Is category ke liye koi active technician nahi hai."))
+
+    def pending_count(technician):
+        return frappe.db.count(
+            "Repair Request",
+            {"technician": technician, "status": ["!=", "Completed"], "docstatus": ["<", 2]},
+        )
+
+    return min(technicians, key=pending_count)
